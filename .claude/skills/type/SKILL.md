@@ -27,7 +27,7 @@ If there are saved answers, say what they are in two or three lines before askin
 
 ## 1. Ask
 
-Use the AskUserQuestion tool, up to four questions per call, in the three rounds below. Every question is `multiSelect: true` unless marked otherwise. The tool takes four options at most and always adds "Other" for free text, so the lists below are final: do not add options.
+Use the AskUserQuestion tool, up to four questions per call, in the three rounds below. In Codex, or anywhere that tool is missing, ask the same questions as plain text, one round per message, listing the options under each question. Every question is `multiSelect: true` unless marked otherwise. The tool takes four options at most and always adds "Other" for free text, so the lists below are final: do not add options.
 
 "No preference" is always the last option. If the user picks it along with other values, treat the answer as no preference.
 

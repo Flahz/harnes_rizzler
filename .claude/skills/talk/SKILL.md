@@ -31,7 +31,7 @@ Read, in this order:
 
 If `soul.md` is missing, stop and tell the user to run `/learn`.
 
-Then load the computer-use tools (one ToolSearch call: `{ query: "computer", max_results: 60 }`), request access to **iPhone Mirroring**, open it, and open Hinge (Cmd+3, type "Hinge", Return). Work from what the screenshots show. If the phone is not connected, tell the user and stop.
+Then load the computer-use tools (in Claude Code, one ToolSearch call: `{ query: "computer", max_results: 60 }`; in Codex, Computer Use, see "Two harnesses" in `AGENTS.md`), request access to **iPhone Mirroring**, open it, and open Hinge (Cmd+3, type "Hinge", Return). Work from what the screenshots show. If the phone is not connected, tell the user and stop.
 
 Two things about this window. A background capture of it comes back blank and background scrolling does nothing, so ask for full-screen control and say why. If it shows "iPhone in Use", the user has the phone in hand: click Connect once, and if it does not reconnect, ask them to lock the phone.
 
@@ -111,4 +111,4 @@ Also never: unmatch, report, delete, change the profile, buy anything, or touch 
 
 Report: messages sent (match and text), chats handed back and why, chats skipped, and how many matches were added to `memory/type/type.md` with its summary if it changed. This report is where the user learns which chat is which, so use the first names shown on screen here, and only here. Close nothing on the phone.
 
-To keep it running, the user can start `/loop 15m /talk`. Each run is a fresh pass over the same steps.
+To keep it running, the user can start `/loop 15m /talk` in Claude Code. Codex has no `/loop`: there the user runs `$talk` again, or sets up a scheduled task that does. Each run is a fresh pass over the same steps.

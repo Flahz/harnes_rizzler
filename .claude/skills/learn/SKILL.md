@@ -14,7 +14,7 @@ The raw data is not kept. Everything in `memory/raw/` (transcripts, profile copy
 
 ## 0. Setup
 
-1. Load the computer-use tools (one ToolSearch call: `{ query: "computer", max_results: 60 }`) and read the `computer-use` skill if you have not this session. If there are no computer-use tools, stop and tell the user to turn on Computer use in the Claude desktop app.
+1. Load the computer-use tools. In Claude Code: one ToolSearch call, `{ query: "computer", max_results: 60 }`, and read the `computer-use` skill if you have not this session. In Codex: Computer Use, see "Two harnesses" in `AGENTS.md`. If there are no computer-use tools, stop and tell the user to turn on Computer use in the settings of the Claude desktop app or the ChatGPT desktop app, whichever they are running.
 2. Request access to **iPhone Mirroring**. Open it and take a screenshot.
    - If it shows a connect or locked screen, the iPhone must be locked, nearby, and on the same Apple account. Ask the user to fix that, then continue.
    - Use what the screen actually shows. Hinge's layout changes between versions, so the directions below are hints, not coordinates.

@@ -1,11 +1,13 @@
 # harnes_rizzler
 
-Claude talks to your Hinge matches for you, in your own voice. It learns how you text from your past chats, then replies through iPhone Mirroring on your Mac.
+An AI agent talks to your Hinge matches for you, in your own voice. It learns how you text from your past chats, then replies through iPhone Mirroring on your Mac. It runs under **Claude Code** or under **Codex**, from the same skills. The steps below say "Claude"; under Codex, read that as Codex.
 
 ## What you need
 
 - A Mac on macOS 15 or later with **iPhone Mirroring** set up (iPhone on iOS 18 or later, same Apple account, locked and nearby). iPhone Mirroring is not available in the EU.
-- The **Claude desktop app** with Computer use turned on (Settings → Computer use), on a plan that includes Claude Code.
+- One of the two:
+  - The **Claude desktop app** with Computer use turned on (Settings → Computer use), on a plan that includes Claude Code.
+  - The **ChatGPT desktop app** with Codex and Computer Use (Settings → Computer use, turn on "Any App"), with Screen Recording and Accessibility allowed in System Settings. See "Using Codex" below.
 - Hinge installed and signed in on the iPhone.
 - Python 3 (already on macOS).
 
@@ -15,7 +17,25 @@ Claude talks to your Hinge matches for you, in your own voice. It learns how you
 git clone <this repo> && cd harnes_rizzler
 ```
 
-Open the folder as a Claude Code session in the Claude desktop app, then run the steps in order.
+Open the folder as a Claude Code session in the Claude desktop app, or as a Codex project, then run the steps in order. The commands are written the Claude Code way, `/learn`. In Codex the same skill is `$learn`.
+
+### Using Codex
+
+Nothing to install: the repo carries what Codex looks for.
+
+- `.agents/skills` is a link to `.claude/skills`, so both tools read the same skill files. Run a skill with `$learn`, `$soul`, `$talk`, `$like`, `$type` or `$set-up-all`, or pick it from `/skills`.
+- `AGENTS.md` is loaded by Codex on its own. Its "Two harnesses" section tells Codex which of its tools stands in for each Claude Code tool the skills name.
+- `.codex/agents/soul-analyst.toml` defines the analyst that `$soul` spawns eleven times.
+- The first time a skill touches the phone, Codex asks to use iPhone Mirroring. Approve it.
+
+What is different under Codex:
+- There is no `/loop`. Run `$talk` again, or put it on a scheduled task.
+- `$type` asks its questions as plain text instead of a picker.
+- The analysts run on Codex's default subagent model, not Haiku.
+- Codex may ask you to confirm before it sends a message. That is its own safeguard and the skills leave it on.
+- The phone typing steps were worked out with Claude. `$talk --dry-run` and `$like --dry-run` are the place to start, then watch the first real message go out.
+
+**Skydive** is the voice mode of the ChatGPT desktop app (macOS 26 or later, Pro or Business Premium plans). It controls the Mac live while you talk, and it is separate from the Computer Use that Codex skills go through. OpenAI's docs do not say that Skydive reads skills or `AGENTS.md`, so the supported way to run this repo is a Codex task with Computer Use. You can still use Skydive by hand, for example to watch a run or to finish a chat that was handed back to you.
 
 ### The short way: `/set-up-all`
 

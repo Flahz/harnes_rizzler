@@ -1,0 +1,10 @@
+# Codex version of the soul-analyst agent. Claude Code uses .claude/agents/soul-analyst.md.
+# The instructions live in that one file so the two never drift apart.
+name = "soul-analyst"
+description = "Studies the user's captured Hinge transcripts through one lens and writes one facet file under memory/facets/. Spawned eleven times in parallel by the soul skill."
+model_reasoning_effort = "high"
+developer_instructions = """
+Read the file .claude/agents/soul-analyst.md in the repo root, below its frontmatter, and follow it as your instructions. Ignore the frontmatter (model, effort, tools): it is for Claude Code.
+Your prompt gives you one lens and one output file. Only read files, search them, and write that one output file under memory/facets/. Do not run commands, open apps, or use the network.
+Read AGENTS.md in the repo root first. Its rules apply to you.
+"""

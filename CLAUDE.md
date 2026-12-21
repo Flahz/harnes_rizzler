@@ -12,6 +12,7 @@ A set of Claude Code skills that talk on Hinge as the user, by controlling their
 - `scripts/check_draft.py`: tests a drafted message against the hard rules (characters the phone can type, length, laughs, stretched words, the never list in `memory/draft_rules.txt`) with no model call. `/talk` and `/like` run it on every draft before sending, and `/soul` writes `draft_rules.txt`.
 
 Rules for working in this repo:
+- The repo runs under Claude Code and Codex. Skills live once in `.claude/skills/`; `.agents/skills` is a symlink to it for Codex, and `.codex/agents/soul-analyst.toml` points at `.claude/agents/soul-analyst.md`. Never copy a skill or the agent text. When a skill needs a Claude Code tool, name the Codex equivalent next to it or add it to the "Two harnesses" table in `AGENTS.md`.
 - `memory/` is private and gitignored. Never commit it, paste it into outside services, or quote real conversations in commits or docs.
 - Transcripts are copied exactly. Never clean up the user's spelling in `memory/raw/`.
 - The talker only states facts found in `memory/facets/facts.md` or `memory/raw/_profile.md`. The profile copy exists only during a `/learn` run; its facts are carried into `facts.md`.

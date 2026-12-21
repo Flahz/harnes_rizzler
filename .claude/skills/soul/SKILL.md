@@ -17,7 +17,8 @@ Needed: `memory/raw/*.md` transcripts, `memory/raw/_profile.md`, `memory/stats.m
 Read `lenses.md` in this skill's folder. It defines eleven lenses, each with an output file.
 
 Spawn all eleven in **one message** so they run at the same time. For each:
-- `subagent_type: "soul-analyst"`, `model: "haiku"`, `effort: "max"`. The user asked for Haiku at max effort. If the spawn is refused because of the effort level, retry that agent with `effort: "high"`.
+- In Claude Code: `subagent_type: "soul-analyst"`, `model: "haiku"`, `effort: "max"`. The user asked for Haiku at max effort. If the spawn is refused because of the effort level, retry that agent with `effort: "high"`.
+- In Codex: spawn the `soul-analyst` agent defined in `.codex/agents/soul-analyst.toml`, which sets the reasoning effort. If Codex will not open eleven at once, spawn as many as it allows and start the next as each one finishes, until all eleven lenses are done.
 - The prompt is the lens block from `lenses.md`, copied whole, plus the absolute path of the repo root. The agent definition already carries the shared rules, so do not repeat them.
 
 If arguments name specific lenses, spawn only those.

@@ -18,7 +18,7 @@ Read `AGENTS.md` in the repo root before starting. Its rules apply here, and the
 
 ## 1. Run /learn
 
-Call the Skill tool with `skill: "learn"` and `args: "<max chats if given> --no-soul"`.
+Run the `learn` skill with the arguments `<max chats if given> --no-soul`. In Claude Code, call the Skill tool with `skill: "learn"` and those `args`. In Codex, open `.agents/skills/learn/SKILL.md` and follow it from the top with those arguments.
 
 `--no-soul` is there so `/soul` runs once, as step 2 here, and not a second time from inside `/learn`. With that flag `/learn` ends by saying the raw data is still there and asking whether to run `/soul`: do not put that question to the user, the answer is step 2.
 
@@ -26,7 +26,7 @@ Stop here, and do not go on to step 2, if `/learn` stopped early: the phone woul
 
 ## 2. Run /soul
 
-Call the Skill tool with `skill: "soul"` and no arguments, so all eleven lenses run.
+Run the `soul` skill with no arguments, so all eleven lenses run. In Claude Code, call the Skill tool with `skill: "soul"`. In Codex, open `.agents/skills/soul/SKILL.md` and follow it from the top.
 
 `/soul` deletes `memory/raw/` as its own last step, once `memory/soul.md` is written.
 

@@ -1,0 +1,7 @@
+# Private: real conversations and the personality model built from them
+memory/*
+!memory/README.md
+
+.DS_Store
+__pycache__/
+.claude/settings.local.json

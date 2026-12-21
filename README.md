@@ -35,8 +35,6 @@ What is different under Codex:
 - Codex may ask you to confirm before it sends a message. That is its own safeguard and the skills leave it on.
 - The phone typing steps were worked out with Claude. `$talk --dry-run` and `$like --dry-run` are the place to start, then watch the first real message go out.
 
-**Skydive** is the voice mode of the ChatGPT desktop app (macOS 26 or later, Pro or Business Premium plans). It controls the Mac live while you talk, and it is separate from the Computer Use that Codex skills go through. OpenAI's docs do not say that Skydive reads skills or `AGENTS.md`, so the supported way to run this repo is a Codex task with Computer Use. You can still use Skydive by hand, for example to watch a run or to finish a chat that was handed back to you.
-
 ### The short way: `/set-up-all`
 
 One command for steps 1 and 2. It runs `/learn`, then `/soul`, checks that every file the other skills need is there and that the raw copies of your chats are deleted, and tells you what is left to do by hand. `/set-up-all 10` limits it to ten chats. Run it again any time to rebuild everything from the chats on your phone now.

@@ -55,7 +55,9 @@ Read `memory/soul.md` and `memory/facets/facts.md` and fix anything wrong. Then 
 
 ### 3. `/talk`
 
-Claude finds chats waiting on you and new matches, writes a reply in your voice, and sends it.
+Claude Code and Codex find chats waiting on you and new matches, write in your voice, and send the messages.
+
+Both check the local clock and wait **at least five minutes** after the match's latest message. Each new incoming message restarts the wait. If Hinge hides the time or groups messages under one timestamp, the wait starts when the skill first sees the latest message. It can handle other chats in the meantime. The delay applies once per reply, even across several bubbles. Openers in empty chats can go out immediately.
 
 - `/talk --dry-run` writes drafts to `memory/log.md` without sending. Start here.
 - `/talk` sends up to 8 messages.

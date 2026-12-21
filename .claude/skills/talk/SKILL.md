@@ -50,6 +50,13 @@ Skip any chat in `memory/handoff.md`: when you open a chat, read the date and ti
 
 **Check for a hand back** (list below) before writing anything.
 
+**Wait at least five minutes after their latest message.** This applies to replies in both Claude Code and Codex, including replies to like comments. An opener with no incoming message has no delay. The bubbles in one reply share a single wait.
+
+1. Check the Mac's local clock with `date '+%Y-%m-%d %H:%M:%S %z'`. Run `date -v-5M '+%Y-%m-%d %H:%M:%S %z'` for the cutoff. Compare the latest incoming message's local date and time with that cutoff, including across midnight. Never use the chat's start time for this check.
+2. If Hinge hides the time or only timestamps a group, use the time you first saw the latest message in this run. For a timestamp showing just the minute, use the end of that minute or the time you first saw it, whichever came first. Never save these timers to disk.
+3. If the message is newer than the cutoff, leave the field empty and handle other eligible chats first. Return to waiting chats as they come due, within the run limits and quiet hours. If nothing else is ready, use `sleep` for the remaining seconds until the next reply is due. In a dry run, report how long you would wait and continue drafting without sleeping.
+4. When you return, reread the chat and check the clock again. If they wrote again, restart the wait from their newest message and repeat the hand-back check. If the user already replied, skip the pending reply.
+
 **Note the type.** `memory/type/type.md` describes the kind of person the user goes for, as counts across their matches. If the folder or file is missing, create it from `templates/type.md`, and create `memory/type/seen.md` empty. Then, for this chat:
 1. If the chat's start date and time is already in `memory/type/seen.md`, skip this step.
 2. Skip it, and do not add the chat to `seen.md`, if the chat is handed back for a sign the match is under 18.
@@ -80,12 +87,13 @@ This runs in a `--dry-run` too: it sends nothing. Go back to the Chat tab before
 - If the script cannot run or `memory/stats.md` is missing, say so in the report and carry on with your own check.
 
 **Send.** Text entry through iPhone Mirroring is limited. This is what works:
-1. Click the message field.
+1. Before typing, verify the latest message and recheck the local clock, quiet hours and five-minute cutoff above. Only click the message field when the reply is due.
 2. Enter the text one character at a time, each as its own key press: a lowercase letter or `space`. Do not use the type action for a whole string. It leaves the field empty, or leaves a stray "a" with the accent popup open. If that popup shows, press Escape, then Backspace.
 3. Wait half a second after every "a". Without the wait it is dropped.
 4. Shift and Cmd do not reach the phone, and Paste is greyed out in the Edit menu. A "?" comes out as "/", and capitals, "!", accents and emoji cannot be entered at all. Do not try the clipboard. Write the message so it needs none of them. The user often asks a question with no question mark ("comment va madame"), so a question without one still sounds like them. In the report, say which marks a message went out without.
 5. Take a screenshot before sending. The field must show exactly your text, with no missing letter and no space at the end. If it is wrong, Backspace to the mistake and retype from there.
-6. Send with the arrow button at the right of the field. Never press Return. Take a screenshot to confirm the bubble appeared.
+6. Before sending each bubble, check the screenshot for new messages and recheck the clock and quiet hours. If the match or the user wrote while you were drafting, stop, clear only your own unsent text and reread the chat. A new incoming message starts a fresh five-minute wait. Never send early or during quiet hours.
+7. Send with the arrow button at the right of the field. Never press Return. Take a screenshot to confirm the bubble appeared.
 
 In a `--dry-run`, none of these steps happen: nothing is clicked or typed in the message field.
 

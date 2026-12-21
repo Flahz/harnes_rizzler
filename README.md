@@ -15,7 +15,13 @@ Claude talks to your Hinge matches for you, in your own voice. It learns how you
 git clone <this repo> && cd harnes_rizzler
 ```
 
-Open the folder as a Claude Code session in the Claude desktop app, then run the three steps in order.
+Open the folder as a Claude Code session in the Claude desktop app, then run the steps in order.
+
+### The short way: `/set-up-all`
+
+One command for steps 1 and 2. It runs `/learn`, then `/soul`, checks that every file the other skills need is there and that the raw copies of your chats are deleted, and tells you what is left to do by hand. `/set-up-all 10` limits it to ten chats. Run it again any time to rebuild everything from the chats on your phone now.
+
+The steps below are what it does, and you can still run each one on its own.
 
 ### 1. `/learn`
 
@@ -45,6 +51,7 @@ Claude goes through Discover one profile at a time. It reads the whole profile, 
 - `/like --dry-run` drafts a comment for the profile on screen and touches nothing. Start here.
 - `/like` sends up to 5 likes.
 - `/like 3` sends up to 3.
+- `/type` asks you about your type, so `/like` has something to go on before `/talk` has counted five matches. `/type hair height` asks only those again, `/type show` prints what is saved.
 
 It never sends a Rose or anything paid, never changes your filters, and keeps no notes on the profiles it reads. A pass cannot be taken back, so when your rules do not settle a profile it stops and asks you.
 
@@ -54,7 +61,7 @@ The talker sends on its own, except in a few cases where it adds an entry to `me
 
 The talker keeps no notes about the people you talk to. It reads each chat again on the phone every run.
 
-The one thing it does keep is your type. The first time `/talk` handles a match, it reads their profile and adds to the counts in `memory/type/type.md`: age band, height band, hair colour, student or working, what their photos and prompts are about. After five matches it writes a short summary of what most of them have in common. The file holds counts only, never a line about one person, and matches that came from a `/like` like are left out because the skill picked them, not you. You can write your type yourself under "From me" in that file.
+The one thing it does keep is your type. The first time `/talk` handles a match, it reads their profile and adds to the counts in `memory/type/type.md`: age band, height band, hair colour, student or working, what their photos and prompts are about. After five matches it writes a short summary of what most of them have in common. The file holds counts only, never a line about one person, and matches that came from a `/like` like are left out because the skill picked them, not you. You can write your type yourself under "From me" in that file, or run `/type`: it asks you about age, height, hair colour, skin colour, build and interests, and saves your answers there as `Must` or `Prefer` lines that `/like` follows.
 
 ## Good to know
 

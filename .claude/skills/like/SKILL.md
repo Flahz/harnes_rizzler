@@ -27,7 +27,7 @@ Read, in this order:
 1. `memory/rules.md`: the user's settings, including the "Likes" section. They override everything below. If the "Likes" section is missing, copy it from `templates/rules.md` and use its defaults.
 2. `memory/soul.md`, then `memory/facets/openers.md`, `memory/facets/never.md`, and `memory/facets/failures.md` if present (its lessons on openers and like comments that got no answer).
 3. `memory/vocab.md` and `memory/facets/facts.md`.
-4. `memory/type/type.md` if present: the user's type. `/talk` builds it from the user's matches. This skill only reads it and never writes to it.
+4. `memory/type/type.md` if present: the user's type. `/talk` builds it from the user's matches, and `/type` adds the user's own answers under "From me". This skill only reads it and never writes to it.
 
 If `soul.md` is missing, stop and tell the user to run `/learn`. If the time is inside the quiet hours in `rules.md`, stop and say so.
 
@@ -58,7 +58,7 @@ Close any other popup with its X or "Not now" and carry on. Never accept an offe
 - The profile reads as fake, a sales account, or asks for money, a follow or a link: pass.
 - Otherwise it is a like if it fits what the user says they want. What they want comes from three places, in this order:
   1. "Like people who" in `rules.md`. If it is filled in, it decides, and the type file is ignored.
-  2. "From me" in `memory/type/type.md`. Lines the user wrote there count the same as `rules.md`.
+  2. "From me" in `memory/type/type.md`. Lines there count the same as `rules.md`, whether the user wrote them by hand or `/type` wrote them from the user's answers. A line starting with `Must:` is a dealbreaker: pass when the profile clearly shows otherwise. Lines starting with `Prefer:` work like the summary below: leave out any the profile does not show, like if it fits at least half of the rest. Looks are judged from the photos and the basics rows only, and a trait you cannot tell is left out, not counted against the profile.
   3. "Summary" in `memory/type/type.md`, once it exists (5 matches counted or more). Go through its traits one by one. Leave out any trait the profile does not show. Like the profile if it has at least half of the traits that are left, pass if it has fewer. If fewer than three traits can be checked, the summary cannot settle it: like.
 - If none of the three gives a preference, like every profile that passes the checks above and has a prompt answer you can comment on.
 - No prompt answer you can honestly say something about: do what `rules.md` says under "Nothing to comment on" (default: pass).

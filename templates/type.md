@@ -1,11 +1,11 @@
 # My type
 
-`/talk` keeps this up to date. It is a tally across my matches, never a note about one person. Edit it freely: add a line under "From me" and the skills treat it as fact.
+`/talk` keeps this up to date. It is a tally across my matches, never a note about one person. Edit it freely: add a line under "From me" and the skills treat it as fact. `/type` asks me about my type and writes my answers there.
 
 Matches counted: 0
 
 ## From me
-(Write your type in your own words here if you want. This section is never rewritten.)
+(Write your type in your own words here if you want, or run `/type`. `/talk` never rewrites this section. `/type` only rewrites its own block, between the two `/type` markers.)
 
 ## Summary
 (Rewritten by `/talk` once 5 matches are counted. Until then: not enough data.)
